@@ -1,10 +1,22 @@
 ﻿<!DOCTYPE html>
 
-<html>
+<html lang="en">
 
 <head>
 
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Product Journey Intelligence</title>
+
 <link rel="stylesheet" href="style.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -12,260 +24,387 @@
 
 <body>
 
+<nav>
+
+
+<div class="logo">
+
+Product Analytics - SaaS
+
+</div>
+
+<ul>
+
+<li>Dashboard</li>
+
+<li>Workflow</li>
+
+<li>Insights</li>
+
+<li>Roadmap</li>
+
+</ul>
+
+</nav>
+
 <header>
+
+<div>
 
 <h1>Product Journey Intelligence</h1>
 
 <p>
 
-Business Objective:
-Increase retained users by identifying
-behavioral drop-offs across the customer workflow.
+Behavioral analytics driving experimentation,
+
+customer retention, and roadmap prioritization.
 
 </p>
 
+</div>
+
+<div class="objective">
+
+<h3>Business Objective</h3>
+
+<p>
+
+Increase customer retention by identifying
+behavioral insights across the customer journey
+and prioritizing roadmap investments using
+experimentation.
+
+</p>
+
+</div>
+
 </header>
 
-<section class="cards">
+<section class="kpis">
 
-<div class="card">
+<div class="kpi">
 
-<h2>Activation</h2>
+<p>Weekly Active Users</p>
 
-<h1 id="activation"></h1>
+<h2>37</h2>
 
-</div>
-
-<div class="card">
-
-<h2>Retention</h2>
-
-<h1 id="retention"></h1>
+<span>▲ 37%</span>
 
 </div>
 
-<div class="card">
+<div class="kpi">
 
-<h2>Largest Drop-off</h2>
+<p>Activation</p>
 
-<h1 id="dropoff"></h1>
+<h2>85%</h2>
+
+<span></span>
 
 </div>
 
-<div class="card">
+<div class="kpi">
 
-<h2>Next Experiment</h2>
+<p>Retention</p>
 
-<h1 id="experiment"></h1>
+<h2>67%</h2>
+
+<span></span>
+
+</div>
+
+<div class="kpi">
+
+<p>Largest Drop-off</p>
+
+<h2>Feature B</h2>
+
+<span>34%</span>
 
 </div>
 
 </section>
 
-<section>
+<section class="grid">
 
-<canvas id="workflowChart"></canvas>
+<div class="card">
+
+<h2>Workflow Funnel</h2>
+
+<canvas id="workflow"></canvas>
+
+</div>
+
+<div class="card">
+
+<h2>Drop-off Analysis</h2>
+
+<canvas id="dropoff"></canvas>
+
+</div>
 
 </section>
 
-<section>
+<section class="grid">
 
-<canvas id="dropoffChart"></canvas>
+<div class="card">
 
-</section>
+<h2>Top User Paths</h2>
 
-<section id="insights">
+<table>
+
+<thead>
+
+<tr>
+
+<th>Journey</th>
+
+<th>Users</th>
+
+<th>Completion</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+
+Login →
+Feature A →
+Feature B →
+Feature C
+
+</td>
+
+<td>21%</td>
+
+<td>100%</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Login →
+Feature A
+
+</td>
+
+<td>74%</td>
+
+<td>25%</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Login →
+Feature A →
+Feature B
+
+</td>
+
+<td>48%</td>
+
+<td>50%</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card">
 
 <h2>Behavioral Insights</h2>
 
-<ul id="recommendations"></ul>
+<div class="insight success">
+
+<h3> High Activation</h3>
+
+<p>
+
+85% of users complete onboarding,
+indicating high activation rate and low friction.
+
+</p>
+
+</div>
+
+<div class="insight warning">
+
+<h3>Critical Drop-off</h3>
+
+<p>
+
+A high 34% drop-off at Feature B,
+suggesting it lacks discoverability or pricing concern.
+
+</p>
+
+</div>
+
+<div class="insight info">
+
+<h3>Recommended Experiment</h3>
+
+<p>
+
+A/B test UI Feature or if Feature B shows product 
+pricing, it can be a pricing concern. For an indication, 
+test if free customer drop off at Feature B.
+
+</p>
+
+</div>
+
+</div>
 
 </section>
 
+<section class="roadmap">
 
-<title>Interactive Sankey Diagram</title>
+<h2>Roadmap Prioritization</h2>
 
-<script src="https://d3js.org/d3.v7.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+<table>
 
-<style>
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    margin:0;
-    background:#fafafa;
-}
+<thead>
 
-h2{
-    text-align:center;
-}
+<tr>
 
-svg{
-    display:block;
-    margin:auto;
-}
+<th>Opportunity</th>
 
-.node rect{
-    cursor:move;
-    fill-opacity:0.9;
-    shape-rendering:crispEdges;
-}
+<th>Impact</th>
 
-.node text{
-    font-size:13px;
-    pointer-events:none;
-}
+<th>Confidence</th>
 
-.link{
-    fill:none;
-    stroke-opacity:0.35;
-}
+<th>Effort</th>
 
-.link:hover{
-    stroke-opacity:0.8;
-}
+<th>Priority</th>
 
-.tooltip{
-    position:absolute;
-    background:white;
-    border:1px solid #aaa;
-    padding:8px;
-    border-radius:5px;
-    pointer-events:none;
-    box-shadow:0 2px 5px rgba(0,0,0,.3);
-}
-</style>
-</head>
+</tr>
 
-<body>
+</thead>
 
-<h2>Sankey Diagram</h2>
+<tbody>
 
-<div id="chart"></div>
+<tr>
 
-<script>
+<td>Feature B Drop Off</td>
 
-const width = 1200;
-const height = 700;
+<td>High</td>
 
-const svg = d3.select("#chart")
-    .append("svg")
-    .attr("width",width)
-    .attr("height",height);
+<td>34%</td>
 
-const tooltip = d3.select("body")
-    .append("div")
-    .attr("class","tooltip")
-    .style("opacity",0);
+<td>Medium</td>
 
-d3.csv("C:/Users/Cigil Achenkunju/source/repos/Cigilak/product-analytics-saas/data/sankeylist.csv", d3.autoType).then(function(data){
+<td class="high">★★★★★</td>
 
-    //-----------------------------------------
-    // Build node list
-    //-----------------------------------------
+</tr>
 
-    const nodeNames = Array.from(
-        new Set(
-            data.flatMap(d => [d.source,d.target])
-        )
-    );
+<tr>
 
-    const nodes = nodeNames.map(d => ({name:d}));
+<td>Improve Onboarding</td>
 
-    const links = data.map(d => ({
-        source: nodeNames.indexOf(d.source),
-        target: nodeNames.indexOf(d.target),
-        value: d.count
-    }));
+<td>Medium</td>
 
-    //-----------------------------------------
-    // Sankey layout
-    //-----------------------------------------
+<td>88%</td>
 
-    const sankey = d3.sankey()
-        .nodeWidth(20)
-        .nodePadding(20)
-        .extent([[10,10],[width-10,height-10]]);
+<td>Low</td>
 
-    const graph = sankey({
-        nodes: nodes.map(d=>Object.assign({},d)),
-        links: links.map(d=>Object.assign({},d))
-    });
+<td class="medium">★★★★</td>
 
-    //-----------------------------------------
-    // Color scale
-    //-----------------------------------------
+</tr>
 
-    const color = d3.scaleOrdinal(d3.schemeCategory10);
+<tr>
 
-    //-----------------------------------------
-    // Draw links
-    //-----------------------------------------
+<td>Feature C Enhancements</td>
 
-    svg.append("g")
-        .selectAll("path")
-        .data(graph.links)
-        .join("path")
-        .attr("class","link")
-        .attr("d", d3.sankeyLinkHorizontal())
-        .attr("stroke", d => color(d.source.name))
-        .attr("stroke-width", d => Math.max(1,d.width))
-        .on("mousemove",(event,d)=>{
-            tooltip
-              .style("opacity",1)
-              .html(
-                  `<b>${d.source.name}</b> → <b>${d.target.name}</b><br>
-                   Count: ${d.value}`
-              )
-              .style("left",(event.pageX+15)+"px")
-              .style("top",(event.pageY-20)+"px");
-        })
-        .on("mouseout",()=>{
-            tooltip.style("opacity",0);
-        });
+<td>Low</td>
 
-    //-----------------------------------------
-    // Draw nodes
-    //-----------------------------------------
+<td>62%</td>
 
-    const node = svg.append("g")
-        .selectAll("g")
-        .data(graph.nodes)
-        .join("g");
+<td>High</td>
 
-    node.append("rect")
-        .attr("x",d=>d.x0)
-        .attr("y",d=>d.y0)
-        .attr("height",d=>d.y1-d.y0)
-        .attr("width",d=>d.x1-d.x0)
-        .attr("fill",d=>color(d.name))
-        .attr("stroke","#333")
-        .on("mousemove",(event,d)=>{
-            tooltip
-                .style("opacity",1)
-                .html(
-                    `<b>${d.name}</b><br>
-                    Total: ${d.value}`
-                )
-                .style("left",(event.pageX+15)+"px")
-                .style("top",(event.pageY-20)+"px");
-        })
-        .on("mouseout",()=>{
-            tooltip.style("opacity",0);
-        });
+<td>★★</td>
 
-    node.append("text")
-        .attr("x",d=>d.x0-8)
-        .attr("y",d=>(d.y0+d.y1)/2)
-        .attr("dy","0.35em")
-        .attr("text-anchor","end")
-        .text(d=>d.name)
-        .filter(d=>d.x0<width/2)
-        .attr("x",d=>d.x1+8)
-        .attr("text-anchor","start");
+</tr>
 
-});
+</tbody>
 
-</script>
+</table>
+
+</section>
+
+<section class="card">
+
+    <h2>Cohort Retention by Subscription Tier</h2>
+
+    <p style="color: var(--text-secondary); margin-bottom:20px;">
+        Weekly retention after a user's first interaction with <strong>Feature B</strong>.
+    </p>
+
+    <table class="cohort-table">
+
+        <thead>
+            <tr>
+                <th>Subscription</th>
+                <th>Week 0</th>
+                <th>Week 1</th>
+                <th>Week 2</th>
+                <th>Week 3</th>
+                <th>Week 4</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td><strong>Free</strong></td>
+                <td class="retention excellent">100%</td>
+                <td class="retention fair">46%</td>
+                <td class="retention poor">28%</td>
+                <td class="retention poor">18%</td>
+                <td class="retention poor">12%</td>
+            </tr>
+
+            <tr>
+                <td><strong>Basic</strong></td>
+                <td class="retention excellent">100%</td>
+                <td class="retention good">71%</td>
+                <td class="retention good">63%</td>
+                <td class="retention fair">57%</td>
+                <td class="retention fair">52%</td>
+            </tr>
+
+            <tr>
+                <td><strong>Pro</strong></td>
+                <td class="retention excellent">100%</td>
+                <td class="retention excellent">91%</td>
+                <td class="retention excellent">86%</td>
+                <td class="retention excellent">82%</td>
+                <td class="retention excellent">79%</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<footer>
+
+Product Analytics • Product Operations • Experimentation • Cigil Achenkunju
+
+</footer>
 
 <script src="dashboard.js"></script>
 
